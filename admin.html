@@ -17,6 +17,7 @@
     <div class="container">
       <a href="#clients" data-sec="clients">Клиенты</a>
       <a href="#subs" data-sec="subs">Абонементы</a>
+      <a href="#schedule" data-sec="schedule">Расписание</a>
       <a href="#visits" data-sec="visits">Посещения</a>
       <a href="#reports" data-sec="reports">Отчёты</a>
       <a href="#staff" data-sec="staff">Сотрудники</a>
@@ -47,6 +48,11 @@
       </table>
     </section>
 
+    <!-- Расписание -->
+    <section class="sec" id="sec-schedule">
+      <div id="schedule-root"></div>
+    </section>
+
     <!-- Посещения -->
     <section class="sec" id="sec-visits">
       <div class="page-head"><h1>Журнал посещений</h1></div>
@@ -56,7 +62,7 @@
         <div class="fld"><label for="v-client">Клиент</label><select id="v-client"></select></div>
       </div>
       <table class="tbl" id="visit-table">
-        <thead><tr><th>Дата и время</th><th>Клиент</th><th>Отметил</th></tr></thead>
+        <thead><tr><th>Дата и время</th><th>Клиент</th><th>Занятие</th><th>Отметил</th></tr></thead>
         <tbody></tbody>
       </table>
     </section>
@@ -85,7 +91,7 @@
     <section class="sec" id="sec-staff">
       <div class="page-head"><h1>Сотрудники</h1><button class="btn" id="staff-add">Добавить сотрудника</button></div>
       <table class="tbl" id="staff-table">
-        <thead><tr><th>ФИО</th><th>Логин</th><th>Роль</th><th></th></tr></thead>
+        <thead><tr><th>ФИО</th><th>Логин</th><th>Роль</th><th>Специализация</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
     </section>
@@ -93,6 +99,7 @@
 
   <script src="data/db-data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/schedule.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

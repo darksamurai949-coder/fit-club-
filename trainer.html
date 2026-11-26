@@ -15,12 +15,18 @@
   </header>
   <nav class="tabs" id="tabs">
     <div class="container">
+      <a href="#schedule" data-sec="schedule">Моё расписание</a>
       <a href="#clients" data-sec="clients">Клиенты</a>
       <a href="#visits" data-sec="visits">Журнал посещений</a>
     </div>
   </nav>
 
   <main class="container main">
+    <section class="sec" id="sec-schedule">
+      <div class="profile" id="profile"></div>
+      <div id="schedule-root"></div>
+    </section>
+
     <section class="sec" id="sec-clients">
       <div class="page-head"><h1>Клиенты</h1></div>
       <div class="stats" id="trainer-stats"></div>
@@ -37,7 +43,7 @@
         <div class="fld"><label for="v-date">Дата</label><input id="v-date" type="date"></div>
       </div>
       <table class="tbl" id="visit-table">
-        <thead><tr><th>Время</th><th>Клиент</th><th>Абонемент</th><th>Отметил</th></tr></thead>
+        <thead><tr><th>Время</th><th>Клиент</th><th>Занятие</th><th>Абонемент</th><th>Отметил</th></tr></thead>
         <tbody></tbody>
       </table>
     </section>
@@ -45,6 +51,7 @@
 
   <script src="data/db-data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/schedule.js"></script>
   <script src="js/trainer.js"></script>
 </body>
 </html>

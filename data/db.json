@@ -201,6 +201,20 @@
       "client_id": 1,
       "staff_id": 3,
       "visit_datetime": "2026-11-16T07:40"
+    },
+    {
+      "id": 14,
+      "client_id": 1,
+      "staff_id": 2,
+      "visit_datetime": "2026-11-24T18:00",
+      "training_id": 1
+    },
+    {
+      "id": 15,
+      "client_id": 2,
+      "staff_id": 3,
+      "visit_datetime": "2026-11-25T19:00",
+      "training_id": 2
     }
   ],
   "staff": [
@@ -216,14 +230,385 @@
       "full_name": "Соколов Артём Игоревич",
       "login": "trainer1",
       "password_hash": "d3dec3f35387156495cbc21471313f87155f878f3435b693f50077c2be479033",
-      "role": "тренер"
+      "role": "тренер",
+      "photo": "img/trainers/trainer-2.jpg",
+      "specialization": "Силовые тренировки, работа с весом"
     },
     {
       "id": 3,
       "full_name": "Волкова Мария Сергеевна",
       "login": "trainer2",
       "password_hash": "d3dec3f35387156495cbc21471313f87155f878f3435b693f50077c2be479033",
-      "role": "тренер"
+      "role": "тренер",
+      "photo": "img/trainers/trainer-3.jpg",
+      "specialization": "Функциональный тренинг, ягодичные и мобильность"
+    }
+  ],
+  "trainings": [
+    {
+      "id": 1,
+      "trainer_id": 2,
+      "start": "2026-11-24T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 2,
+      "trainer_id": 3,
+      "start": "2026-11-25T19:00",
+      "duration_min": 60,
+      "title": "Функциональный тренинг",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 3,
+      "trainer_id": 3,
+      "start": "2026-11-26T18:30",
+      "duration_min": 60,
+      "title": "Ягодичная тренировка",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 4,
+      "trainer_id": 2,
+      "start": "2026-11-26T20:00",
+      "duration_min": 45,
+      "title": "Круговая тренировка",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 5,
+      "trainer_id": 3,
+      "start": "2026-11-26T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 6,
+      "trainer_id": 2,
+      "start": "2026-11-27T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 7,
+      "trainer_id": 3,
+      "start": "2026-11-27T19:30",
+      "duration_min": 60,
+      "title": "Функциональный тренинг",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 8,
+      "trainer_id": 2,
+      "start": "2026-11-28T11:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 9,
+      "trainer_id": 3,
+      "start": "2026-11-28T12:30",
+      "duration_min": 60,
+      "title": "Стретчинг и мобильность",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 10,
+      "trainer_id": 2,
+      "start": "2026-11-30T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 11,
+      "trainer_id": 3,
+      "start": "2026-11-30T19:30",
+      "duration_min": 60,
+      "title": "Функциональный тренинг",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 12,
+      "trainer_id": 3,
+      "start": "2026-12-01T18:30",
+      "duration_min": 60,
+      "title": "Ягодичная тренировка",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 13,
+      "trainer_id": 2,
+      "start": "2026-12-01T20:00",
+      "duration_min": 45,
+      "title": "Круговая тренировка",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 14,
+      "trainer_id": 3,
+      "start": "2026-12-01T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 15,
+      "trainer_id": 2,
+      "start": "2026-12-02T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 16,
+      "trainer_id": 3,
+      "start": "2026-12-02T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 17,
+      "trainer_id": 3,
+      "start": "2026-12-03T18:30",
+      "duration_min": 60,
+      "title": "Ягодичная тренировка",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 18,
+      "trainer_id": 2,
+      "start": "2026-12-03T20:00",
+      "duration_min": 45,
+      "title": "Круговая тренировка",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 19,
+      "trainer_id": 3,
+      "start": "2026-12-03T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 20,
+      "trainer_id": 2,
+      "start": "2026-12-04T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 21,
+      "trainer_id": 3,
+      "start": "2026-12-04T19:30",
+      "duration_min": 60,
+      "title": "Функциональный тренинг",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 22,
+      "trainer_id": 2,
+      "start": "2026-12-05T11:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 23,
+      "trainer_id": 3,
+      "start": "2026-12-05T12:30",
+      "duration_min": 60,
+      "title": "Стретчинг и мобильность",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 24,
+      "trainer_id": 2,
+      "start": "2026-12-07T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 25,
+      "trainer_id": 3,
+      "start": "2026-12-07T19:30",
+      "duration_min": 60,
+      "title": "Функциональный тренинг",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 26,
+      "trainer_id": 3,
+      "start": "2026-12-08T18:30",
+      "duration_min": 60,
+      "title": "Ягодичная тренировка",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 27,
+      "trainer_id": 2,
+      "start": "2026-12-08T20:00",
+      "duration_min": 45,
+      "title": "Круговая тренировка",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 28,
+      "trainer_id": 3,
+      "start": "2026-12-08T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 29,
+      "trainer_id": 2,
+      "start": "2026-12-09T18:00",
+      "duration_min": 60,
+      "title": "Силовая тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 30,
+      "trainer_id": 3,
+      "start": "2026-12-09T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    },
+    {
+      "id": 31,
+      "trainer_id": 3,
+      "start": "2026-12-10T18:30",
+      "duration_min": 60,
+      "title": "Ягодичная тренировка",
+      "capacity": 8,
+      "status": "запланирована"
+    },
+    {
+      "id": 32,
+      "trainer_id": 2,
+      "start": "2026-12-10T20:00",
+      "duration_min": 45,
+      "title": "Круговая тренировка",
+      "capacity": 10,
+      "status": "запланирована"
+    },
+    {
+      "id": 33,
+      "trainer_id": 3,
+      "start": "2026-12-10T08:00",
+      "duration_min": 60,
+      "title": "Утренняя тренировка",
+      "capacity": 6,
+      "status": "запланирована"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "training_id": 1,
+      "client_id": 1,
+      "status": "посещено",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null,
+      "visit_id": 14
+    },
+    {
+      "id": 2,
+      "training_id": 1,
+      "client_id": 2,
+      "status": "отменена",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": "client"
+    },
+    {
+      "id": 3,
+      "training_id": 2,
+      "client_id": 2,
+      "status": "посещено",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null,
+      "visit_id": 15
+    },
+    {
+      "id": 4,
+      "training_id": 2,
+      "client_id": 1,
+      "status": "пропущено",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null
+    },
+    {
+      "id": 5,
+      "training_id": 3,
+      "client_id": 1,
+      "status": "записан",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null
+    },
+    {
+      "id": 6,
+      "training_id": 3,
+      "client_id": 2,
+      "status": "записан",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null
+    },
+    {
+      "id": 7,
+      "training_id": 4,
+      "client_id": 5,
+      "status": "записан",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null
+    },
+    {
+      "id": 8,
+      "training_id": 7,
+      "client_id": 1,
+      "status": "записан",
+      "created_at": "2026-11-20T12:00",
+      "cancelled_by": null
     }
   ]
 }

@@ -13,29 +13,69 @@
       <div class="user-box"><span id="user-name"></span><button class="btn btn-line btn-sm" id="logout-btn">Выйти</button></div>
     </div>
   </header>
+  <nav class="tabs" id="tabs">
+    <div class="container">
+      <a href="#main" data-sec="main">Обзор</a>
+      <a href="#schedule" data-sec="schedule">Расписание</a>
+      <a href="#bookings" data-sec="bookings">Мои записи</a>
+    </div>
+  </nav>
 
   <main class="container main">
-    <div class="page-head"><h1>Личный кабинет</h1></div>
-    <div class="cards">
-      <div class="card" id="card-data"></div>
-      <div class="card" id="card-sub"></div>
-    </div>
+    <!-- Обзор -->
+    <section class="sec" id="sec-main">
+      <div class="page-head"><h1>Личный кабинет</h1></div>
+      <div class="cards">
+        <div class="card" id="card-data"></div>
+        <div class="card" id="card-sub"></div>
+      </div>
 
-    <h2 class="sub-h">Мои абонементы</h2>
-    <table class="tbl" id="my-subs">
-      <thead><tr><th>Тип</th><th>Начало</th><th>Окончание</th><th>Статус</th></tr></thead>
-      <tbody></tbody>
-    </table>
+      <h2 class="sub-h">Мои абонементы</h2>
+      <table class="tbl" id="my-subs">
+        <thead><tr><th>Тип</th><th>Начало</th><th>Окончание</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
 
-    <h2 class="sub-h" id="visits-title">История посещений</h2>
-    <table class="tbl" id="my-visits">
-      <thead><tr><th>Дата</th><th>Время</th></tr></thead>
-      <tbody></tbody>
-    </table>
+      <h2 class="sub-h" id="visits-title">История посещений</h2>
+      <table class="tbl" id="my-visits">
+        <thead><tr><th>Дата</th><th>Время</th><th>Занятие</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Расписание -->
+    <section class="sec" id="sec-schedule">
+      <div class="page-head"><h1>Расписание тренировок</h1></div>
+      <div id="sub-warning"></div>
+      <div class="trainer-cards" id="trainer-cards"></div>
+      <div class="toolbar">
+        <div class="fld"><label for="s-from">С даты</label><input id="s-from" type="date"></div>
+        <div class="fld"><label for="s-to">По дату</label><input id="s-to" type="date"></div>
+      </div>
+      <div id="schedule-list"></div>
+    </section>
+
+    <!-- Мои записи -->
+    <section class="sec" id="sec-bookings">
+      <div class="page-head"><h1>Мои записи на тренировки</h1></div>
+      <h2 class="sub-h">Предстоящие</h2>
+      <table class="tbl" id="up-table">
+        <thead><tr><th>Дата</th><th>Время</th><th>Тренировка</th><th>Тренер</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Отменить запись самостоятельно можно не позднее чем за 2 часа до начала. Позже — через администратора клуба.</p>
+
+      <h2 class="sub-h">История записей</h2>
+      <table class="tbl" id="past-table">
+        <thead><tr><th>Дата</th><th>Время</th><th>Тренировка</th><th>Тренер</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
   </main>
 
   <script src="data/db-data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/schedule.js"></script>
   <script src="js/client.js"></script>
 </body>
 </html>

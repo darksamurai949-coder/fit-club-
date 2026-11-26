@@ -23,7 +23,12 @@ async function fillPage() {
   db.staff
     .filter(person => person.role === 'тренер')
     .forEach(trainer => {
-      trainerList += `<li>${esc(trainer.full_name)}<span>тренер</span></li>`;
+      trainerList += `
+        <li class="trainer">
+          ${avatar(trainer, 'xl')}
+          <b>${esc(trainer.full_name)}</b>
+          <span>${esc(trainer.specialization || 'тренер')}</span>
+        </li>`;
     });
   el('trainer-list').innerHTML = trainerList;
 }

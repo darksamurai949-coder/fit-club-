@@ -9,12 +9,17 @@ const PORT = 3000;
 const ROOT = __dirname;
 const DB_FILE = path.join(ROOT, 'data', 'db.json');
 const INIT_FILE = path.join(ROOT, 'data', 'db.initial.json');
-const TABLES = ['clients', 'subscription_types', 'subscriptions', 'visits', 'staff'];
+const TABLES = ['clients', 'subscription_types', 'subscriptions', 'visits', 'staff', 'trainings', 'bookings'];
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8'
+  '.json': 'application/json; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml'
 };
 
 function send(res, code, body, type) {
@@ -27,7 +32,12 @@ http.createServer(function (req, res) {
 
   // чтение базы
   if (url === '/api/db' && req.method === 'GET') {
-    return send(res, 200, fs.readFileSync(DB_FILE));
+    // старый db.json без расписания дополняем пустыми таблицами
+    const db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    ['trainings', 'bookings'].forEach(function (table) {
+      if (!Array.isArray(db[table])) db[table] = [];
+    });
+    return send(res, 200, JSON.stringify(db));
   }
 
   // запись базы

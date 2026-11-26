@@ -2,6 +2,7 @@
 
 const me = requireRole('trainer');
 let db = null;
+let panel = null;
 
 if (me) {
   start();
@@ -11,7 +12,7 @@ async function start() {
   db = await loadDB();
   if (!db) return;
 
-  initTabs('clients');
+  initTabs('schedule');
   el('v-date').value = todayISO();
 
   el('client-q').oninput = showClients;
@@ -21,10 +22,36 @@ async function start() {
     if (button) markVisit(Number(button.getAttribute('data-id')));
   };
 
+  showProfile();
+  panel = initSchedulePanel({
+    root: 'schedule-root',
+    db: db,
+    me: me,
+    mode: 'trainer',
+    changed: message => {
+      saveDB(db);
+      render();
+      toast(message);
+    }
+  });
+
   render();
 }
 
+function showProfile() {
+  const person = byId(db.staff, me.id);
+  if (!person) return;
+  el('profile').innerHTML = `
+    ${avatar(person, 'l')}
+    <div>
+      <h2>${esc(person.full_name)}</h2>
+      <p class="muted">${esc(person.specialization || 'Тренер клуба')}</p>
+    </div>
+  `;
+}
+
 function render() {
+  if (panel) panel.render();
   showStats();
   showClients();
   showVisits();
@@ -61,7 +88,12 @@ function showStats() {
     if (sub && statusOf(sub) === 'активен') activeClients++;
   });
 
+  const myTrainingsToday = db.trainings.filter(t => {
+    return t.trainer_id === me.id && t.status !== 'отменена' && t.start.slice(0, 10) === today;
+  }).length;
+
   el('trainer-stats').innerHTML = `
+    <div class="stat"><b>${myTrainingsToday}</b><span>моих тренировок сегодня</span></div>
     <div class="stat"><b>${visitsToday}</b><span>посещений сегодня</span></div>
     <div class="stat"><b>${myVisits}</b><span>из них отметил я</span></div>
     <div class="stat"><b>${activeClients}</b><span>клиентов с действующим абонементом</span></div>
@@ -157,10 +189,13 @@ function showVisits() {
     const sub = currentSub(db, visit.client_id);
     const subText = sub ? esc(typeName(sub.type_id)) + badge(statusOf(sub)) : '—';
 
+    const training = visit.training_id ? byId(db.trainings, visit.training_id) : null;
+
     rows += `
       <tr>
         <td data-label="Время">${visit.visit_datetime.slice(11, 16)}</td>
         <td data-label="Клиент">${esc(client ? client.full_name : '?')}</td>
+        <td data-label="Занятие">${training ? esc(training.title) : '<span class="muted">Посещение зала</span>'}</td>
         <td data-label="Абонемент">${subText}</td>
         <td data-label="Отметил">${esc(staffName(visit.staff_id))}</td>
       </tr>
@@ -168,5 +203,5 @@ function showVisits() {
   });
 
   document.querySelector('#visit-table tbody').innerHTML = rows
-    || '<tr><td colspan="4" class="empty">За эту дату посещений нет</td></tr>';
+    || '<tr><td colspan="5" class="empty">За эту дату посещений нет</td></tr>';
 }

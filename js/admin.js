@@ -2,6 +2,7 @@
 
 const me = requireRole('admin');
 let db = null;
+let panel = null;
 
 if (me) {
   start();
@@ -76,10 +77,19 @@ async function start() {
     }
   };
 
+  panel = initSchedulePanel({
+    root: 'schedule-root',
+    db: db,
+    me: me,
+    mode: 'admin',
+    changed: message => afterChange(message)
+  });
+
   renderAll();
 }
 
 function renderAll() {
+  if (panel) panel.render();
   fillClientSelect();
   showClients();
   showSubs();
@@ -110,6 +120,7 @@ function clientName(clientId) {
 }
 
 function staffName(staffId) {
+  if (!staffId) return 'онлайн';   // абонемент оформил сам клиент на сайте
   const person = byId(db.staff, staffId);
   return person ? shortName(person.full_name) : '?';
 }
@@ -236,6 +247,7 @@ function deleteClient(client) {
   db.clients = db.clients.filter(item => item.id !== client.id);
   db.subscriptions = db.subscriptions.filter(item => item.client_id !== client.id);
   db.visits = db.visits.filter(item => item.client_id !== client.id);
+  db.bookings = db.bookings.filter(item => item.client_id !== client.id);
 
   afterChange('Клиент удалён');
 }
@@ -377,16 +389,19 @@ function showVisits() {
 
   let rows = '';
   visits.forEach(visit => {
+    const training = visit.training_id ? byId(db.trainings, visit.training_id) : null;
+
     rows += `
       <tr>
         <td data-label="Дата и время">${fmtDateTime(visit.visit_datetime)}</td>
         <td data-label="Клиент">${esc(clientName(visit.client_id))}</td>
+        <td data-label="Занятие">${training ? esc(training.title) : '<span class="muted">Посещение зала</span>'}</td>
         <td data-label="Отметил">${esc(staffName(visit.staff_id))}</td>
       </tr>
     `;
   });
 
-  document.querySelector('#visit-table tbody').innerHTML = rows || emptyRow(3, 'Посещений за выбранный период нет');
+  document.querySelector('#visit-table tbody').innerHTML = rows || emptyRow(4, 'Посещений за выбранный период нет');
 }
 
 
@@ -497,9 +512,10 @@ function showStaff() {
 
     rows += `
       <tr>
-        <td data-label="ФИО">${esc(person.full_name)}</td>
+        <td data-label="ФИО"><span class="who">${avatar(person, 's')} ${esc(person.full_name)}</span></td>
         <td data-label="Логин">${esc(person.login)}</td>
         <td data-label="Роль">${esc(person.role)}</td>
+        <td data-label="Специализация">${person.role === 'тренер' ? esc(person.specialization || '—') : '—'}</td>
         <td class="act">
           <button class="lnk" data-act="edit" data-id="${person.id}">Изменить</button>
           ${deleteButton}
@@ -513,7 +529,7 @@ function showStaff() {
 
 function staffForm(person) {
   const isNew = !person;
-  const values = person || { full_name: '', login: '', role: 'тренер' };
+  const values = person || { full_name: '', login: '', role: 'тренер', specialization: '', photo: '' };
   const isSelf = person && person.id === me.id;
 
   const passwordLabel = isNew ? 'Пароль' : 'Новый пароль (если менять не нужно, оставьте пустым)';
@@ -528,15 +544,28 @@ function staffForm(person) {
       <option ${values.role === 'администратор' ? 'selected' : ''}>администратор</option>
       <option ${values.role === 'тренер' ? 'selected' : ''}>тренер</option>
     </select>
+    <label>Специализация (для тренера)</label>
+    <input name="specialization" value="${esc(values.specialization || '')}" placeholder="Например: силовые тренировки">
+    <label>Фото</label>
+    <div class="photo-pick">
+      <span id="photo-preview">${avatar(values, 'm')}</span>
+      <input name="photo" type="file" accept="image/*">
+    </div>
+    ${values.photo ? '<label class="chk"><input name="rm_photo" type="checkbox"> Удалить фото</label>' : ''}
     <label>${passwordLabel}</label>
     <input name="pass" type="password" autocomplete="new-password">
   `;
+
+  // выбранное фото уменьшается и хранится в базе
+  let newPhoto = null;
 
   openForm(isNew ? 'Новый сотрудник' : 'Данные сотрудника', fields, form => {
     const name = form.elements['full_name'].value.trim().replace(/\s+/g, ' ');
     const login = form.elements['login'].value.trim();
     const role = form.elements['role'].value;
+    const specialization = form.elements['specialization'].value.trim();
     const password = form.elements['pass'].value;
+    const removePhoto = form.elements['rm_photo'] && form.elements['rm_photo'].checked;
 
     if (name.split(' ').length < 2) return 'Введите фамилию и имя';
     if (!/^[A-Za-z0-9_]{3,20}$/.test(login)) return 'Логин: 3–20 латинских букв, цифр или _';
@@ -546,32 +575,52 @@ function staffForm(person) {
 
     if ((isNew || password) && password.length < 6) return 'Пароль должен быть не короче 6 символов';
 
+    const photo = newPhoto || (removePhoto ? '' : values.photo || '');
+
     if (isNew) {
       db.staff.push({
         id: nextId(db.staff),
         full_name: name,
         login: login,
         password_hash: sha256(password),
-        role: role
+        role: role,
+        photo: photo,
+        specialization: specialization
       });
     } else {
       person.full_name = name;
       person.login = login;
       person.role = role;
+      person.photo = photo;
+      person.specialization = specialization;
       if (password) person.password_hash = sha256(password);
     }
 
     afterChange(isNew ? 'Сотрудник добавлен' : 'Данные сотрудника сохранены');
   });
+
+  const form = document.querySelector('.overlay form');
+  form.elements['photo'].onchange = async () => {
+    const file = form.elements['photo'].files[0];
+    if (!file) return;
+    try {
+      newPhoto = await resizeImage(file, 500);
+      el('photo-preview').innerHTML = '<img class="ava ava-m" src="' + newPhoto + '" alt="">';
+    } catch (e) {
+      newPhoto = null;
+      form.querySelector('.form-err').textContent = e.message;
+    }
+  };
 }
 
 function deleteStaff(person) {
   // сотрудника, на которого ссылаются абонементы или посещения, удалять нельзя
   const hasRecords = db.subscriptions.some(sub => sub.staff_id === person.id)
-    || db.visits.some(visit => visit.staff_id === person.id);
+    || db.visits.some(visit => visit.staff_id === person.id)
+    || db.trainings.some(t => t.trainer_id === person.id);
 
   if (hasRecords) {
-    toast('Нельзя удалить: сотрудник оформлял абонементы или отмечал посещения', true);
+    toast('Нельзя удалить: у сотрудника есть абонементы, посещения или тренировки', true);
     return;
   }
   if (!confirm('Удалить сотрудника «' + person.full_name + '»?')) return;

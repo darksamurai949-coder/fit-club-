@@ -889,3 +889,237 @@ input.invalid {
 #auth-already .btn + .btn {
   margin-left: 8px;
 }
+
+/* ---------- фото сотрудников ---------- */
+.ava {
+  display: inline-block;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  background: #E4E6EA;
+  vertical-align: middle;
+  flex: none;
+}
+
+.ava-s { width: 28px; height: 28px; }
+.ava-m { width: 52px; height: 52px; }
+.ava-l { width: 84px; height: 84px; }
+.ava-xl { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 3px; }
+
+.ava-none {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.ava-m.ava-none { font-size: 14px; }
+.ava-l.ava-none { font-size: 24px; }
+.ava-xl.ava-none { font-size: 48px; }
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* тренеры на главной */
+.trainers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.trainer {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 12px 12px 16px;
+}
+
+.trainer .ava-xl { margin-bottom: 12px; }
+
+.trainer b {
+  display: block;
+  font-size: 17px;
+}
+
+.trainer span:not(.ava) {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* профиль тренера */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0 0;
+}
+
+.profile h2 { font-size: 20px; }
+.profile p { margin: 4px 0 0; }
+
+/* ---------- расписание ---------- */
+.day-h {
+  font-size: 15px;
+  text-transform: capitalize;
+  color: var(--muted);
+  margin: 24px 0 8px;
+}
+
+.slot {
+  background: #fff;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.slot-off { opacity: .65; }
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.slot-time {
+  min-width: 110px;
+  border-left: 4px solid var(--orange);
+  padding-left: 12px;
+}
+
+.slot-time b { display: block; font-size: 17px; }
+.slot-time span { color: var(--muted); font-size: 13px; }
+
+.slot-main { flex: 1; min-width: 200px; }
+.slot-title { font-weight: 600; font-size: 16px; }
+
+.slot-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.slot-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slot .btn-line { color: var(--text); }
+
+.slot-tbl { border-width: 1px 0 0; }
+.slot-empty { padding: 0 16px 12px; font-size: 14px; }
+
+.small { font-size: 12px; }
+
+.badge-gray {
+  background: #E8EAEE;
+  color: #5b5f68;
+}
+
+.empty-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.warn-box {
+  background: #FFF3E6;
+  border: 1px solid #FFD1A3;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.warn-box a { color: var(--orange-d); font-weight: 600; }
+
+/* выбор тренера у клиента */
+.trainer-cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  padding: 8px 16px 8px 8px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.tcard:hover { border-color: #b9bdc5; }
+.tcard.on { border-color: var(--orange); }
+
+.tcard-text b { display: block; }
+.tcard-text span { color: var(--muted); font-size: 13px; }
+
+.tcard .ava-none { font-size: 13px; }
+
+/* оплата и форма с фото */
+.pay-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  margin-top: 16px;
+}
+
+.photo-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.photo-pick input { height: auto; padding: 6px; }
+
+label.chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+label.chk input {
+  width: auto;
+  height: auto;
+}
+
+.role-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+
+.modal .muted { margin: 8px 0 0; }
+
+@media (max-width: 700px) {
+  .slot-head { gap: 10px; }
+  .slot-btns { width: 100%; }
+  .slot-btns .btn { flex: 1; }
+  .seg button { font-size: 13px; padding: 9px 4px; }
+  .tcard { flex: 1 1 100%; }
+  .slot-tbl td.act { flex-wrap: wrap; gap: 12px; }
+}

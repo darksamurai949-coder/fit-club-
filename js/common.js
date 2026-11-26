@@ -123,7 +123,20 @@ function saveDB(db) {
   return Promise.resolve();
 }
 
+// Старые данные (из localStorage или db.json без расписания) дополняем новыми таблицами
+function ensureTables(db) {
+  if (!db) return db;
+  ['trainings', 'bookings'].forEach(name => {
+    if (!Array.isArray(db[name])) db[name] = [];
+  });
+  return db;
+}
+
 async function loadDB() {
+  return ensureTables(await loadDBRaw());
+}
+
+async function loadDBRaw() {
   // 1. пробуем сервер
   try {
     const response = await fetch('api/db');
@@ -228,6 +241,12 @@ function esc(text) {
     .replace(/"/g, '&quot;');
 }
 
+// текущие дата и время в формате 2026-11-26T18:30
+function nowISO() {
+  const d = new Date();
+  return todayISO() + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
 function todayISO() {
   const d = new Date();
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -259,6 +278,46 @@ function shortName(fullName) {
   const parts = fullName.split(' ');
   if (parts.length < 3) return fullName;
   return parts[0] + ' ' + parts[1][0] + '. ' + parts[2][0] + '.';
+}
+
+const WEEKDAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+// «2026-11-27» -> «пт, 27.11»
+function fmtDay(iso) {
+  const d = new Date(iso.slice(0, 10) + 'T00:00:00Z');
+  return WEEKDAYS[d.getUTCDay()] + ', ' + iso.slice(8, 10) + '.' + iso.slice(5, 7);
+}
+
+// Фото сотрудника; если фото нет, показываем инициалы
+function avatar(person, size) {
+  const cls = 'ava ava-' + (size || 'm');
+  if (person && person.photo) {
+    return '<img class="' + cls + '" src="' + esc(person.photo) + '" alt="' + esc(person.full_name) + '">';
+  }
+  const letters = person ? person.full_name.split(' ').slice(0, 2).map(w => w[0]).join('') : '?';
+  return '<span class="' + cls + ' ava-none">' + esc(letters) + '</span>';
+}
+
+// Уменьшает выбранную картинку и возвращает её как строку data:image (чтобы хранить в базе)
+function resizeImage(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Это не картинка'));
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function money(sum) {
