@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет администратора — FitClub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <div class="user-box"><span id="user-name"></span><button class="btn btn-line btn-sm" id="logout-btn">Выйти</button></div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <div class="container">
+      <a href="#clients" data-sec="clients">Клиенты</a>
+      <a href="#subs" data-sec="subs">Абонементы</a>
+      <a href="#visits" data-sec="visits">Посещения</a>
+      <a href="#reports" data-sec="reports">Отчёты</a>
+      <a href="#staff" data-sec="staff">Сотрудники</a>
+    </div>
+  </nav>
+
+  <main class="container main">
+    <!-- Клиенты -->
+    <section class="sec" id="sec-clients">
+      <div class="page-head"><h1>Клиенты</h1><button class="btn" id="client-add">Добавить клиента</button></div>
+      <div class="toolbar"><div class="grow"><input id="client-q" type="search" placeholder="Поиск по ФИО или телефону"></div></div>
+      <table class="tbl" id="client-table">
+        <thead><tr><th>ФИО</th><th>Телефон</th><th>Email</th><th>Абонемент</th><th>Действует до</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Абонементы -->
+    <section class="sec" id="sec-subs">
+      <div class="page-head"><h1>Абонементы</h1><button class="btn" id="sub-add">Оформить абонемент</button></div>
+      <div class="toolbar">
+        <div class="fld"><label for="sub-st">Статус</label>
+          <select id="sub-st"><option value="">Все</option><option>активен</option><option>заморожен</option><option>истёк</option></select></div>
+      </div>
+      <table class="tbl" id="sub-table">
+        <thead><tr><th>Клиент</th><th>Тип</th><th>Начало</th><th>Окончание</th><th>Статус</th><th>Оформил</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Посещения -->
+    <section class="sec" id="sec-visits">
+      <div class="page-head"><h1>Журнал посещений</h1></div>
+      <div class="toolbar">
+        <div class="fld"><label for="v-from">С даты</label><input id="v-from" type="date"></div>
+        <div class="fld"><label for="v-to">По дату</label><input id="v-to" type="date"></div>
+        <div class="fld"><label for="v-client">Клиент</label><select id="v-client"></select></div>
+      </div>
+      <table class="tbl" id="visit-table">
+        <thead><tr><th>Дата и время</th><th>Клиент</th><th>Отметил</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Отчёты -->
+    <section class="sec" id="sec-reports">
+      <div class="page-head"><h1>Отчёты</h1></div>
+      <div class="stats" id="report-stats"></div>
+      <h2 class="sub-h">Проданные абонементы за период</h2>
+      <div class="toolbar">
+        <div class="fld"><label for="r-from">С даты</label><input id="r-from" type="date"></div>
+        <div class="fld"><label for="r-to">По дату</label><input id="r-to" type="date"></div>
+      </div>
+      <table class="tbl" id="sales-table">
+        <thead><tr><th>Тип абонемента</th><th class="num">Продано, шт.</th><th class="num">Сумма</th></tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+      <h2 class="sub-h">Абонементы, которые заканчиваются в ближайшие 7 дней</h2>
+      <table class="tbl" id="soon-table">
+        <thead><tr><th>Клиент</th><th>Телефон</th><th>Тип</th><th>Заканчивается</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Сотрудники -->
+    <section class="sec" id="sec-staff">
+      <div class="page-head"><h1>Сотрудники</h1><button class="btn" id="staff-add">Добавить сотрудника</button></div>
+      <table class="tbl" id="staff-table">
+        <thead><tr><th>ФИО</th><th>Логин</th><th>Роль</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

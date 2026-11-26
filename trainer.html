@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет тренера — FitClub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <div class="user-box"><span id="user-name"></span><button class="btn btn-line btn-sm" id="logout-btn">Выйти</button></div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <div class="container">
+      <a href="#clients" data-sec="clients">Клиенты</a>
+      <a href="#visits" data-sec="visits">Журнал посещений</a>
+    </div>
+  </nav>
+
+  <main class="container main">
+    <section class="sec" id="sec-clients">
+      <div class="page-head"><h1>Клиенты</h1></div>
+      <div class="stats" id="trainer-stats"></div>
+      <div class="toolbar"><div class="grow"><input id="client-q" type="search" placeholder="Поиск по ФИО или телефону"></div></div>
+      <table class="tbl" id="client-table">
+        <thead><tr><th>ФИО</th><th>Телефон</th><th>Абонемент</th><th>Действует до</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="sec-visits">
+      <div class="page-head"><h1>Журнал посещений</h1></div>
+      <div class="toolbar">
+        <div class="fld"><label for="v-date">Дата</label><input id="v-date" type="date"></div>
+      </div>
+      <table class="tbl" id="visit-table">
+        <thead><tr><th>Время</th><th>Клиент</th><th>Абонемент</th><th>Отметил</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/trainer.js"></script>
+</body>
+</html>

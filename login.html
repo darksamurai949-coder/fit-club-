@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — FitClub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Меню"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Главная</a>
+        <a href="index.html#prices">Абонементы</a>
+        <a href="index.html#contacts">Контакты</a>
+        <a href="register.html" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-login" id="login-link">Войти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-box">
+    <div id="auth-already" class="hidden"></div>
+
+    <div id="auth-forms">
+      <h1>Вход в личный кабинет</h1>
+      <div class="seg">
+        <button type="button" class="on" id="tab-staff">Сотрудник</button>
+        <button type="button" id="tab-client">Клиент</button>
+      </div>
+
+      <form id="form-staff" novalidate>
+        <label for="s-login">Логин</label>
+        <input id="s-login" type="text" autocomplete="username">
+        <div class="field-error" id="s-login-err"></div>
+
+        <label for="s-pass">Пароль</label>
+        <input id="s-pass" type="password" autocomplete="current-password">
+        <div class="field-error" id="s-pass-err"></div>
+
+        <button type="submit" class="btn">Войти</button>
+      </form>
+
+      <form id="form-client" novalidate style="display: none">
+        <label for="c-phone">Номер телефона</label>
+        <input id="c-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        <div class="field-error" id="c-phone-err"></div>
+
+        <label for="c-pass">Пароль</label>
+        <input id="c-pass" type="password" autocomplete="current-password">
+        <div class="field-error" id="c-pass-err"></div>
+
+        <button type="submit" class="btn">Войти</button>
+        <p class="hint">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+      </form>
+
+      <div class="err" id="login-err"></div>
+    </div>
+  </main>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

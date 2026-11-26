@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — FitClub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Меню"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Главная</a>
+        <a href="index.html#prices">Абонементы</a>
+        <a href="index.html#contacts">Контакты</a>
+        <a href="register.html" class="active" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-login" id="login-link">Войти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-box">
+    <div id="auth-already" class="hidden"></div>
+
+    <div id="auth-forms">
+      <h1>Регистрация клиента</h1>
+
+      <form id="form-register" novalidate>
+        <label for="r-name">ФИО</label>
+        <input id="r-name" type="text" placeholder="Фамилия Имя Отчество" autocomplete="name">
+        <div class="field-error" id="r-name-err"></div>
+
+        <label for="r-birth">Дата рождения</label>
+        <input id="r-birth" type="date">
+        <div class="field-error" id="r-birth-err"></div>
+
+        <label for="r-phone">Телефон</label>
+        <input id="r-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        <div class="field-error" id="r-phone-err"></div>
+
+        <label for="r-email">Email</label>
+        <input id="r-email" type="email" placeholder="name@example.com" autocomplete="email">
+        <div class="field-error" id="r-email-err"></div>
+
+        <label for="r-pass">Пароль</label>
+        <input id="r-pass" type="password" autocomplete="new-password">
+        <div class="field-error" id="r-pass-err"></div>
+
+        <label for="r-pass2">Повторите пароль</label>
+        <input id="r-pass2" type="password" autocomplete="new-password">
+        <div class="field-error" id="r-pass2-err"></div>
+
+        <button type="submit" class="btn">Зарегистрироваться</button>
+        <p class="hint">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+      </form>
+
+      <div class="err" id="reg-err"></div>
+      <div class="ok-msg" id="reg-ok"></div>
+    </div>
+  </main>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

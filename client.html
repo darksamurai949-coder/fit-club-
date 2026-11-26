@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — FitClub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <div class="user-box"><span id="user-name"></span><button class="btn btn-line btn-sm" id="logout-btn">Выйти</button></div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div class="page-head"><h1>Личный кабинет</h1></div>
+    <div class="cards">
+      <div class="card" id="card-data"></div>
+      <div class="card" id="card-sub"></div>
+    </div>
+
+    <h2 class="sub-h">Мои абонементы</h2>
+    <table class="tbl" id="my-subs">
+      <thead><tr><th>Тип</th><th>Начало</th><th>Окончание</th><th>Статус</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2 class="sub-h" id="visits-title">История посещений</h2>
+    <table class="tbl" id="my-visits">
+      <thead><tr><th>Дата</th><th>Время</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>

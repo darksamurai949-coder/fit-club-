@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitClub — фитнес-клуб в Сергиевом Посаде</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="index.html" class="logo">Fit<span>Club</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Меню"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="#about">О клубе</a>
+        <a href="#prices">Абонементы</a>
+        <a href="#trainers">Тренеры</a>
+        <a href="#contacts">Контакты</a>
+        <a href="register.html" id="register-link">Регистрация</a>
+        <a href="login.html" class="nav-login" id="login-link">Войти</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-in">
+      <div>
+        <small>Сергиев Посад</small>
+        <h1>Тренажёрный зал и групповые занятия</h1>
+        <p>Работаем с утра до позднего вечера. Абонемент можно оформить на ресепшене за пять минут, а срок его действия и историю посещений видно в личном кабинете.</p>
+        <a href="#prices" class="btn">Смотреть цены</a>
+        <a href="login.html" class="btn btn-line">Личный кабинет</a>
+      </div>
+      <div class="hours">
+        <h3>Режим работы</h3>
+        <div><span>Понедельник – пятница</span><span>07:00 – 23:00</span></div>
+        <div><span>Суббота</span><span>09:00 – 21:00</span></div>
+        <div><span>Воскресенье</span><span>09:00 – 20:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container two-col">
+      <div>
+        <h2>О клубе</h2>
+        <p>В клубе есть тренажёрный зал, два зала для групповых занятий и раздевалки с душевыми. Новичкам тренер показывает, как пользоваться тренажёрами, и помогает составить первую программу.</p>
+        <p>Все абонементы, оплаты и посещения записываются в системе учёта, поэтому клиент в любой момент может посмотреть, сколько дней осталось до конца абонемента.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Тренажёрный зал</dt><dd>650 м²</dd></div>
+        <div><dt>Залы для групповых занятий</dt><dd>2</dd></div>
+        <div><dt>Раздевалки с душем</dt><dd>есть</dd></div>
+        <div><dt>Парковка для клиентов</dt><dd>бесплатная</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section alt" id="prices">
+    <div class="container">
+      <h2>Абонементы</h2>
+      <table class="tbl" id="price-table">
+        <thead><tr><th>Название</th><th>Срок действия</th><th class="num">Цена</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Абонемент оформляет администратор на ресепшене. Приостановить действие абонемента можно, обратившись к администратору.</p>
+    </div>
+  </section>
+
+  <section class="section" id="trainers">
+    <div class="container">
+      <h2>Тренеры</h2>
+      <ul class="people" id="trainer-list"></ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="contacts">
+    <div class="container two-col">
+      <div>
+        <h2>Контакты</h2>
+        <p>Московская область, г. Сергиев Посад, пр. Красной Армии, 12</p>
+        <p>Телефон: +7 (496) 555-12-34<br>Почта: info@fitclub-demo.ru</p>
+      </div>
+      <p class="note">Это учебный проект. Название клуба, адрес и телефон вымышленные.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© FitClub, 2026</span>
+      <a href="#" id="reset-link">Сбросить тестовые данные</a>
+    </div>
+  </footer>
+
+  <script src="data/db-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
